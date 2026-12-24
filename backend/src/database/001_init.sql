@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS wish_messages(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),name text NOT NULL,message text NOT NULL,status text NOT NULL DEFAULT 'pending' CHECK(status IN('pending','approved','rejected')),created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS wish_status ON wish_messages(status,created_at DESC);
+CREATE TABLE IF NOT EXISTS wish_likes(wish_id uuid REFERENCES wish_messages(id) ON DELETE CASCADE,visitor_hash text,created_at timestamptz DEFAULT now(),PRIMARY KEY(wish_id,visitor_hash));
+CREATE TABLE IF NOT EXISTS staff_names(name_key text PRIMARY KEY,name text NOT NULL);
+CREATE TABLE IF NOT EXISTS wheel_spins(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),player text NOT NULL,player_key text NOT NULL UNIQUE,wish_id uuid REFERENCES wish_messages(id) ON DELETE SET NULL,amount int NOT NULL,created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS company_milestones(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),title text NOT NULL UNIQUE,body text NOT NULL,image_url text,position int NOT NULL DEFAULT 0,created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS new_year_goals(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),name text NOT NULL,title text NOT NULL,description text NOT NULL,category text NOT NULL CHECK(category IN('personal','professional')),is_public boolean NOT NULL DEFAULT false,hidden boolean NOT NULL DEFAULT false,code_hash text NOT NULL UNIQUE,created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS admin_users(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),email text NOT NULL UNIQUE,password_hash text NOT NULL,created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS site_settings(key text PRIMARY KEY,value text NOT NULL,updated_at timestamptz DEFAULT now());
+INSERT INTO site_settings(key,value) VALUES('company_name','Refcryptlabs'),('logo_url','/logo.png'),('greeting','Merry Christmas, Refcryptlabs') ON CONFLICT DO NOTHING;
+INSERT INTO company_milestones(title,body,position) VALUES('KoyaPay completed','Our major project of 2026: crypto to Naira, for every seller.',1),('Pitching in Egypt','We travelled to Egypt to present KoyaPay to potential investors.',2) ON CONFLICT DO NOTHING;

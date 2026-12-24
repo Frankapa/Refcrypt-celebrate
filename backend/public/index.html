@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Refcryptlabs Christmas 2026</title>
+<meta name="claude:search" content="Frontend preview of the Refcryptlabs Christmas and New Year celebration site for 2026 and 2027. It has a countdown, wish wall, lucky wheel, greeting card maker, year in review and goal setting, styled as a snowy blue Christmas night with string lights, pine trees and gold baubles.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0d5db5;--night:#041730;--red:#b4232f;--gold:#e9bd63;--bg:#eef4fc;--card:#fff;--ink:#0c1f3d;--mute:#52648a;--line:#d3e0f3;--link:#0d5db5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#041730;--card:#0b2447;--ink:#f1f6ff;--mute:#a7b9da;--line:#1d3b68;--link:#8cc2ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#041730;--card:#0b2447;--ink:#f1f6ff;--mute:#a7b9da;--line:#1d3b68;--link:#8cc2ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Outfit,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0 0 .5em}h1{font-size:clamp(3rem,10vw,6.5rem)}h2{font-size:clamp(2.1rem,5vw,3.2rem);text-align:center}h3{font-size:1.65rem}b,label{font-weight:600}
+header{background:#fff;box-shadow:0 2px 16px #0003;position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 4vw;gap:8px}
+.logo{height:68px;background:#fff;max-width:100%}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav a{color:#0c1f3d;text-decoration:none;font-weight:400;padding:7px 13px;border-radius:99px}nav a[aria-current]{background:var(--gold);color:#241700}
+#menu{display:none}@media(max-width:860px){#menu{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}}
+.lights{display:flex;justify-content:space-around;background:var(--night);height:24px;border-top:2px solid #2b4d7d;overflow:hidden}.lights i{width:11px;height:17px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 4px currentColor;color:#e9bd6399;animation:tw 2.4s infinite alternate}.lights i:nth-child(3n){background:#ff5563;color:#ff556399;animation-delay:.8s}.lights i:nth-child(3n+1){background:#5eb0ff;color:#5eb0ff99;animation-delay:1.6s}@keyframes tw{to{opacity:.4}}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(#041730,#08356d 55%,#0d5db5);padding:80px 5vw 210px}
+.hero:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#fff3cf;box-shadow:0 0 70px 20px #ffe9a855;right:9%;top:50px;opacity:.9}
+.hero p{max-width:540px;margin:0 auto 34px;font-size:1.15rem}#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{position:absolute;bottom:-1px;left:0;width:100%;height:170px}
+.count{display:flex;justify-content:center;gap:clamp(8px,2.5vw,26px);position:relative}.count div{width:clamp(72px,19vw,112px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8f,#b4232f 45%,#5c0b14);box-shadow:0 14px 30px #0007;display:flex;flex-direction:column;justify-content:center;line-height:1.1;position:relative;font-size:.85rem}.count div:before{content:"";position:absolute;bottom:96%;left:38%;width:24%;height:12px;background:var(--gold);border-radius:3px}.count b{font:700 clamp(1.8rem,5vw,2.8rem) "Cormorant Garamond",serif}
+main{max-width:1080px;margin:auto;padding:56px 20px;min-height:55vh}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;overflow-wrap:anywhere;box-shadow:0 18px 40px -28px #0d3a7a}
+a.card{text-decoration:none;color:#fff;border:0;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#1673d6,#083a7a);transition:transform .2s}a.card:nth-child(3n+2){background:linear-gradient(145deg,#cf3643,#6d0e19)}a.card:nth-child(3n){background:linear-gradient(145deg,#f6d792,#d69f3d);color:#2b1c00}a.card:hover{transform:translateY(-5px)}a.card h3{font-size:2.1rem;margin:0}a.card svg{width:52px;height:52px;margin-bottom:auto;fill:none;stroke:currentColor;stroke-width:1.4}
+input,textarea,select{width:100%;padding:13px 15px;margin:6px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+button,.btn{background:linear-gradient(#f8da95,#dca842);color:#2b1c00;border:0;border-radius:99px;padding:12px 26px;font:600 1rem Outfit,sans-serif;cursor:pointer;margin:3px}button:disabled{opacity:.6;cursor:default}
+.alt{background:transparent;color:var(--link);border:1.5px solid var(--link)}button.ok{background:#176b45;color:#fff}button.no{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+small,.mute{color:var(--mute)}.msg{color:var(--link);font-weight:600;min-height:1.6em}
+canvas#cv{width:100%;border-radius:20px;height:auto}
+.wheel{position:relative;width:min(100%,460px);margin:auto}.wheel canvas{width:100%;border-radius:50%;border:10px solid var(--gold);box-shadow:0 24px 50px -18px #000a;transition:transform 4.5s cubic-bezier(.15,.7,.1,1)}.wheel:before{content:"";position:absolute;z-index:2;top:-8px;left:50%;margin-left:-18px;border:18px solid transparent;border-top:36px solid #fff;filter:drop-shadow(0 3px 3px #0008)}
+.time{border-left:3px solid var(--gold);padding-left:24px}.time .card{margin-bottom:22px}
+.ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:22px;display:grid;place-items:center;text-align:center;color:var(--mute);padding:10px}
+footer{background:var(--night);color:#fff;text-align:center;padding:44px 20px}footer a{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a href="#home"><img class="logo" src="logo.png" alt="Refcryptlabs"></a><button id="menu" aria-expanded="false">☰ Menu</button><nav></nav></header>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="app"></div>
+<footer><b>Merry Christmas and a happy 2027 from Refcryptlabs</b></footer>
+<script src="app.js"></script></body></html>
