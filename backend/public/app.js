@@ -4,7 +4,7 @@ const pages={home:'Home','lucky-wheel':'Lucky Wheel',cards:'Create a Card','year
 $('nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('');
 $('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 let timer,rot=0;
-const api=async(url,method='GET',body,extra={})=>{const r=await fetch('/api'+url,{method,headers:{'content-type':'application/json',...extra},body:body&&JSON.stringify(body)});const d=r.status===204?null:await r.json().catch(()=>({}));if(!r.ok)throw new Error(d?.error||'Too many requests or server unavailable. Try again later.');return d};
+const api=async(url,method='GET',body,extra={})=>{const r=await fetch('https://refcrypt-celebrate.onrender.com/api'+url,{method,headers:{'content-type':'application/json',...extra},body:body&&JSON.stringify(body)});const d=r.status===204?null:await r.json().catch(()=>({}));if(!r.ok)throw new Error(d?.error||'Too many requests or server unavailable. Try again later.');return d};
 const say=t=>{const e=$('.msg');if(e)e.textContent=t},run=f=>async e=>{const b=e?.target;if(b)b.disabled=true;try{await f(b)}catch(x){say(x.message)}if(b)b.disabled=false};
 const visitor=()=>{let v;try{v=localStorage.v}catch{}v||=crypto.randomUUID();try{localStorage.v=v}catch{}return v};
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
